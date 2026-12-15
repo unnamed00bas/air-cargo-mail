@@ -1,0 +1,131 @@
+[
+  {
+    "message_id": "demo-01",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Добрый день! Просим рассчитать перевозку 12 тонн медицинского оборудования из Казани в Новосибирск. Планируемая дата вылета 29.10.2026.",
+    "expected": {
+      "category": "cargo_request",
+      "origin_iata": "KZN",
+      "destination_iata": "OVB",
+      "date_from": "2026-10-29",
+      "weight_kg": 12000,
+      "cargo_type": "Медицинское оборудование"
+    }
+  },
+  {
+    "message_id": "demo-02",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Коллеги, нужна перевозка Москва — Ереван, 8500 кг автозапчастей. Желательная дата — 3 ноября.",
+    "expected": {
+      "category": "cargo_request",
+      "origin_iata": "MOW",
+      "destination_iata": "EVN",
+      "date_from": "2026-11-03",
+      "weight_kg": 8500,
+      "cargo_type": "Автозапчасти"
+    }
+  },
+  {
+    "message_id": "demo-03",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Please provide your best quotation for 5 tons of electronics from Istanbul to Tashkent. Expected departure: 05 NOV 2026.",
+    "expected": {
+      "category": "cargo_request",
+      "origin_iata": "IST",
+      "destination_iata": "TAS",
+      "date_from": "2026-11-05",
+      "weight_kg": 5000,
+      "cargo_type": "Электроника"
+    }
+  },
+  {
+    "message_id": "demo-04",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Здравствуйте! Интересует возможность перевозки 14 тонн текстильной продукции из Ташкента в Бишкек. Дату пока уточняем.",
+    "expected": {
+      "category": "cargo_request",
+      "origin_iata": "TAS",
+      "destination_iata": "FRU",
+      "date_from": null,
+      "weight_kg": 14000,
+      "cargo_type": "Текстиль"
+    }
+  },
+  {
+    "message_id": "demo-05",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Добрый день. Подскажите стоимость доставки скоропортящегося груза, 3500 кг. Маршрут SVO–DXB, желательно на следующей неделе.",
+    "expected": {
+      "category": "cargo_request",
+      "origin_iata": "SVO",
+      "destination_iata": "DXB",
+      "date_from": "2026-10-26",
+      "weight_kg": 3500,
+      "cargo_type": "Скоропортящийся груз"
+    }
+  },
+  {
+    "message_id": "demo-06",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Коллеги, направляем обновлённые документы по рейсу от 15.10.2026. Просим подтвердить получение.",
+    "expected": {
+      "category": "documents"
+    }
+  },
+  {
+    "message_id": "demo-07",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Добрый день! Направляем счёт за аэропортовое обслуживание. Просим произвести оплату до конца недели.",
+    "expected": {
+      "category": "invoice"
+    }
+  },
+  {
+    "message_id": "demo-08",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Просьба уточнить статус доставки по AWB 123-45678901. Груз до сих пор не получен.",
+    "expected": {
+      "category": "shipment_status"
+    }
+  },
+  {
+    "message_id": "demo-09",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Коллеги, по ранее направленному запросу уточняем: вес изменился с 8 до 9,5 тонн, груз — промышленное оборудование.",
+    "expected": {
+      "category": "request_update",
+      "origin_iata": null,
+      "destination_iata": null,
+      "weight_kg": 9500,
+      "cargo_type": "Промышленное оборудование"
+    }
+  },
+  {
+    "message_id": "demo-10",
+    "sender": "client@example.com",
+    "subject": "",
+    "received_at": "2026-10-20T10:00:00+03:00",
+    "body": "Уважаемые партнёры! Приглашаем вас принять участие в международной конференции по грузовой авиации.",
+    "expected": {
+      "category": "marketing"
+    }
+  }
+]

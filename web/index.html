@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разбор входящей почты — заявки на авиаперевозки</title>
+<meta name="description" content="Демо: вставьте письмо и увидите категорию, маршрут, дату рейса, вес и тип груза.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div>
+      <p class="kicker">Прототип · тестовое задание</p>
+      <h1>Разбор входящей почты</h1>
+      <p class="lead">Вставьте письмо. Система определит, это ли заявка на грузовую авиаперевозку, и достанет маршрут, дату, вес и тип груза.</p>
+    </div>
+    <div class="engine" id="engine" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="engine-text">Загружаю движок на Python…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="col-left" aria-labelledby="in-title">
+    <div class="card">
+      <h2 id="in-title">Письмо</h2>
+      <label class="field">
+        <span class="label">Текст письма</span>
+        <textarea id="body" rows="7" spellcheck="false" placeholder="Например: Просим рассчитать перевозку 12 тонн медицинского оборудования из Казани в Новосибирск. Планируемая дата вылета 29.10.2026."></textarea>
+      </label>
+      <div class="row">
+        <label class="field narrow">
+          <span class="label">Дата получения письма</span>
+          <input type="date" id="received" value="2026-10-20">
+        </label>
+        <p class="hint">От этой даты считаются «завтра», «на следующей неделе» и год, если он не указан.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="run" type="button" disabled>Разобрать письмо</button>
+        <button class="btn" id="clear" type="button">Очистить</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Примеры из задания</h2>
+      <p class="hint spaced">Нажмите на письмо, чтобы загрузить его в форму.</p>
+      <ol class="samples" id="samples"></ol>
+    </div>
+  </section>
+
+  <section class="col-right" aria-labelledby="out-title">
+    <div class="card result" id="result" aria-live="polite">
+      <h2 id="out-title">Результат</h2>
+      <div id="empty" class="empty">
+        <p>Здесь появится разбор письма.</p>
+        <p class="hint">Выберите пример слева или вставьте свой текст.</p>
+      </div>
+      <div id="out" hidden>
+        <div class="verdict" id="verdict">
+          <div>
+            <span class="chip" id="chip"></span>
+            <p class="cat" id="cat"></p>
+          </div>
+          <div class="conf" title="Уверенность классификатора">
+            <span class="label">Уверенность</span>
+            <div class="meter"><i id="meter"></i></div>
+            <span class="mono" id="conf-num"></span>
+          </div>
+        </div>
+
+        <dl class="fields" id="fields"></dl>
+
+        <div class="note" id="note" hidden></div>
+
+        <h3>Почему так решено</h3>
+        <ul class="signals" id="signals"></ul>
+
+        <details class="raw">
+          <summary>Результат в JSON (как он сохраняется в базу)</summary>
+          <pre id="json" class="mono"></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Движок — тот же Python-код, что и в консольной версии (<span class="mono">mailproc</span>). Он выполняется прямо в вашем браузере, письма никуда не отправляются.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
