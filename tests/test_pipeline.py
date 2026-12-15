@@ -59,6 +59,19 @@ class ExtractorsTest(unittest.TestCase):
     def test_nedeli_is_not_delhi(self):
         self.assertEqual(extract_route("до конца недели"), (None, None))
 
+    def test_dostavki_is_not_a_rate_request(self):
+        body = "Просьба уточнить статус доставки по AWB 123-45678901. Груз до сих пор не получен."
+        r = Pipeline("rules").process(Email(body=body, received_at=REF))
+        self.assertEqual(r.category, Category.SHIPMENT_STATUS)
+        self.assertNotIn("ставки", " ".join(r.signals))
+        self.assertGreaterEqual(r.confidence, 0.6)
+
+    def test_unknown_date_is_not_counted_as_found(self):
+        body = "Интересует перевозка 14 тонн текстиля из Ташкента в Бишкек. Дату пока уточняем."
+        r = Pipeline("rules").process(Email(body=body, received_at=REF))
+        self.assertIn("дата=нет", " ".join(r.signals))
+        self.assertEqual(r.flight_date.precision, "unknown")
+
 
 def fake_llm(answer: dict):
     calls = []

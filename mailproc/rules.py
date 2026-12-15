@@ -31,6 +31,7 @@ class RuleBasedAnalyzer:
         update_hits = sorted({m.group(0).lower() for m in _UPDATE.finditer(update_text)})
         negative = {cat: sorted({m.group(0).lower() for m in rx.finditer(text)}) for cat, rx in _NEGATIVE.items()}
         has_route = bool(origin and dest)
+        has_date = bool(flight_date and flight_date.precision != "unknown")
 
         signals: list[str] = []
         if intent_hits:
@@ -42,7 +43,7 @@ class RuleBasedAnalyzer:
                 signals.append(f"{cat.value}: {', '.join(hits)}")
         signals.append(
             "параметры: " + ", ".join(f"{k}={'да' if v else 'нет'}" for k, v in
-                                      (("маршрут", has_route), ("вес", weight), ("груз", cargo), ("дата", flight_date))))
+                                      (("маршрут", has_route), ("вес", weight), ("груз", cargo), ("дата", has_date))))
 
         # --- решение
         if update_hits and (weight or cargo or has_route) and not negative[Category.INVOICE]:
@@ -50,7 +51,7 @@ class RuleBasedAnalyzer:
         elif intent_hits and (weight or has_route):
             category = Category.CARGO_REQUEST
             confidence = 0.4 + 0.1 * min(len(intent_hits), 2) + 0.15 * bool(weight) + 0.15 * has_route \
-                + 0.05 * bool(flight_date) + 0.05 * bool(cargo)
+                + 0.05 * has_date + 0.05 * bool(cargo)
         elif weight and has_route:
             category, confidence = Category.CARGO_REQUEST, 0.55  # параметры есть, явной просьбы нет
         else:
